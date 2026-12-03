@@ -2668,7 +2668,7 @@ $('#nq').oninput=e=>{q=e.target.value;$('#nqx').hidden=!q;renderNotes()};
 $('#nqx').onclick=()=>{q='';$('#nq').value='';$('#nqx').hidden=true;renderNotes();$('#nq').focus()};
 
 /* ---------- anexos ---------- */
-const MAX=10*1048576;
+const MAX=50*1048576;
 function size(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
 function ext(t,n){const m=/\.([a-z0-9]+)$/i.exec(n||'');return(m?m[1]:String(t).split('/')[1]||'arq').slice(0,4).toUpperCase()}
 let previewUrl;
@@ -2856,7 +2856,7 @@ async function addFiles(list){
   if(!owner)return;
   for(const f of list){
     if(curUser?.id!==owner)return;
-    if(f.size>MAX){$('#fmsg').textContent='“'+f.name+'” passa de 10 MB e ficou de fora.';continue}
+    if(f.size>MAX){$('#fmsg').textContent='“'+f.name+'” passa de 50 MB e ficou de fora.';continue}
     try{
       await attachmentRequest('readwrite',store=>store.put({
         id:crypto.randomUUID(),dono:owner,blob:f,name:f.name,type:f.type,size:f.size,created:Date.now(),
