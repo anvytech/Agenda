@@ -1801,7 +1801,7 @@ footer.creator{padding-top:15px;border-top:1px solid var(--line)}
     <div class="stitle"><h2>Meus arquivos</h2><p>Fotos e documentos sempre à mão.</p></div>
     <input type="search" id="fq" placeholder="Pesquisar arquivo pelo nome…" aria-label="Pesquisar anexos">
     <label class="drop" id="drop" for="fin">Anexar arquivo ou arrastar aqui
-      <input type="file" id="fin" multiple aria-label="Anexar arquivos">
+     <input type="file" id="fin" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.mp4,.mov,.mp3,.wav,.zip,.rar" aria-label="Anexar arquivos">
     </label>
     <p class="msg" id="fmsg" role="status"></p>
     <div class="files" id="files"></div>
@@ -2854,8 +2854,16 @@ async function syncAttachments(owner){
 async function addFiles(list){
   const owner=curUser?.id;
   if(!owner)return;
+
+  const allowedExt = /\.(pdf|jpg|jpeg|png|webp|doc|docx|xls|xlsx|ppt|pptx|txt|csv|mp4|mov|mp3|wav|zip|rar)$/i;
+
   for(const f of list){
     if(curUser?.id!==owner)return;
+
+    if(!allowedExt.test(f.name)){
+      $('#fmsg').textContent = 'Formato de arquivo não permitido: ' + f.name;
+      continue;
+    }
     if(f.size>MAX){$('#fmsg').textContent='“'+f.name+'” passa de 50 MB e ficou de fora.';continue}
     try{
       await attachmentRequest('readwrite',store=>store.put({
